@@ -1760,6 +1760,30 @@
   if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', onNarrowChange); else narrowMQ.addListener(onNarrowChange);
   document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 
+  // ── add-on bridge ───────────────────────────────────────────────
+  // Lets add-ons in index.html (the MIDI panel) read the loop and write to it
+  // through commit(), so the grid stays the single source of truth and every
+  // add-on edit gets undo, saving and live replay like a mouse tap does.
+  window.LoopForgeAPI = {
+    get state() { return state; },
+    get playing() { return ui.playing; },
+    def, commit, flash, warmAudio, bpm: bpmNow,
+    /** Playhead in steps (0 to <16, fractional), or -1 when stopped. Same clock as the drawn playhead. */
+    playhead() {
+      if (!ui.playing || !repl || !repl.scheduler) return -1;
+      let cyc;
+      try { cyc = repl.scheduler.now(); } catch (e) { return -1; }
+      return isFinite(cyc) && cyc >= 0 ? (cyc - Math.floor(cyc)) * 16 : -1;
+    },
+    /** MIDI note number of each row of a note layer, matching its row labels (C4 = 60). */
+    rowMidi(id) {
+      const d = def(id);
+      if (!d || d.kind !== 'note') return [];
+      const sc = ALL_SCALES[scaleFor(d)] || SCALES.minor, root = KEYS.indexOf(state.keyRoot);
+      return d.rows.map(r => 12 * (d.oct + 1) + root + sc[r.deg % sc.length] + 12 * Math.floor(r.deg / sc.length));
+    }
+  };
+
   // ── boot ────────────────────────────────────────────────────────
   function boot() {
     LFVoice.init({
