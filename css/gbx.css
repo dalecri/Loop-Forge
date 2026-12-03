@@ -1,0 +1,369 @@
+/* GBX skin + laptop layout for Loop Forge.
+ * Loads last. Restyles the default theme ("studio", now labelled GBX HARDWARE) to match
+ * GBX-16: gunmetal chassis, rubber keys with LEDs, an OLED monitor and machined knobs.
+ * On wide screens (13" MacBook and up) the whole instrument fits one screen:
+ * sequencer + knobs + voice on the left, tempo / recipes / song parts on the right.
+ * Other themes and phones keep their old layout.
+ */
+
+/* ── knobs: safe to change ─────────────────────────────────────── */
+html[data-theme="studio"] {
+  --gbx-amber: #ffa94d;       /* main light colour: selected things, knob arcs */
+  --gbx-oled: #9ff3ff;        /* monitor text */
+  --gbx-led-green: #62ff95;   /* play light */
+  --gbx-side: 400px;          /* width of the right-hand column on laptops */
+  --gbx-gap: 12px;            /* space between panels on laptops */
+}
+
+/* ── column wrappers: invisible unless the laptop layout is on ─── */
+.deck, .deck-main, .deck-side { display: contents; }
+/* Keep the old top-to-bottom order on phones, tablets and other themes. */
+.app > .hero { order: -4; }
+.app > .midi-panel { order: -3; }
+.recording-bar { order: -2; }
+.app > .dream-panel { order: -1; }
+.knobs-panel, .arrange-panel { order: 1; }
+.app > .code-panel { order: 2; }
+.app > .foot { order: 3; }
+
+/* ══ GBX skin ═══════════════════════════════════════════════════ */
+html[data-theme="studio"] {
+  color-scheme: dark;
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif;
+  --heading-font: var(--ui-font);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page: #121315; --panel: #1d1e21; --well: #131416; --well-line: #26272b;
+  --text: #d6d8dd; --soft: #9b9ea6; --muted: #7d8088; --dim: #55585f;
+  --accent: var(--gbx-amber); --on-accent: #111214;
+  --head: #4a4c53; --cell: #2f3035; --cell-beat: #34363b;
+  --rubber: linear-gradient(180deg, #3d3f45, #2b2c30);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.11), inset 0 -1px 2px rgba(0,0,0,.35), 0 2px 0 #0d0e10, 0 4px 8px rgba(0,0,0,.5);
+  --pressed: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -1px 2px rgba(0,0,0,.35), 0 0 0 #0d0e10, 0 1px 3px rgba(0,0,0,.5);
+  --inset: inset 0 2px 7px rgba(0,0,0,.75), inset 0 0 0 1px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.07);
+  --ring: inset 0 0 0 1.5px var(--gbx-amber);
+}
+html[data-theme="studio"] body {
+  background: radial-gradient(120% 80% at 50% 0%, #2a2c31 0%, #121315 60%, #0b0b0d 100%) fixed !important;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-theme="studio"] {
+  /* chassis: brushed gunmetal */
+  .app {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #34363c 0%, #26272b 35%, #1d1e21 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14) !important;
+  }
+  .fx-checker, .fx-scan { display: none; }
+
+  /* panels become recessed wells; titles become small silk-screen labels */
+  .panel:not(.hero) {
+    background: linear-gradient(180deg, #121315, #17181b) !important;
+    box-shadow: var(--inset) !important; border: 0 !important;
+  }
+  .bar, .bar small {
+    background: transparent !important; border: 0 !important;
+    font: 600 10px/1.2 var(--ui-font) !important; letter-spacing: .14em !important;
+    text-transform: uppercase; color: var(--muted) !important;
+  }
+  .label, .readout, .grid-label, .chip-key, .slot-sub, .hint, .tagline, .foot, .link-btn {
+    font-family: var(--ui-font) !important; color: var(--muted) !important;
+  }
+  .label { font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+  .readout, .bpm-big, .length-val, .scale-name, .code, .grid-label { font-family: var(--mono) !important; }
+  .title { font: 800 13px/1 var(--ui-font) !important; letter-spacing: .28em !important; font-style: italic; color: #5d6068 !important; }
+
+  /* rubber buttons */
+  :is(.btn, .tool, .key, .tab, .mode, .play, .theme-btn, .guide-tab, .dlg-close, .help-btn, .chip, .tl-block, .voice-slot) {
+    background: var(--rubber) !important; color: #c9cbd0 !important;
+    border: 0 !important; box-shadow: var(--shadow) !important;
+    font-family: var(--ui-font) !important; font-weight: 700; letter-spacing: .1em; text-shadow: none !important;
+    transition: transform .06s ease, box-shadow .06s ease;
+  }
+  :is(.btn, .tool, .key, .tab, .mode, .play, .chip, .tl-block, .voice-slot):active:not(:disabled) { transform: translateY(2px); box-shadow: var(--pressed) !important; }
+  .btn:disabled { opacity: .45; }
+  .help-btn, .dlg-close { border-radius: 50% !important; }
+  /* "on" = amber ring + white text, like GBX's selected pattern */
+  :is(.tool.is-on, .key[aria-pressed="true"], .tab[aria-pressed="true"], .mode.is-song, .theme-btn[aria-pressed="true"],
+      .guide-tab[aria-selected="true"], .tl-block.is-sel, #voice-record, #voice-stop) {
+    background: var(--rubber) !important; color: #fff !important;
+    box-shadow: var(--ring), var(--shadow) !important;
+  }
+  .tl-block.is-live { color: var(--on-accent) !important; background: var(--gbx-amber) !important; }
+  &:root .hero-actions .btn.dream-toggle[aria-pressed="true"] { background: var(--rubber) !important; color: #fff !important; box-shadow: inset 0 0 0 1.5px #b79ced, var(--shadow) !important; }
+  #mix-record[aria-pressed="true"] { color: #ff6b6b !important; box-shadow: inset 0 0 0 1.5px #ff4d4d, var(--shadow) !important; background: var(--rubber) !important; }
+
+  /* PLAY: rubber key with a green LED */
+  .play { position: relative; padding-right: 26px !important; }
+  .play::after {
+    content: ''; position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
+    background: #2a2523; box-shadow: inset 0 1px 1px rgba(0,0,0,.7);
+  }
+  .play.is-playing { color: #fff !important; }
+  .play.is-playing::after { background: var(--gbx-led-green); box-shadow: 0 0 6px var(--gbx-led-green), 0 0 14px rgba(98,255,149,.5); }
+
+  /* OLED monitor */
+  .studio-console, .studio-screen { box-shadow: none !important; }
+  .studio-screen {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #07090a, #040505) !important; color: var(--gbx-oled) !important;
+    border: 0 !important; border-radius: 12px !important;
+    box-shadow: inset 0 0 0 1px #000, inset 0 3px 10px rgba(0,0,0,.95), 0 0 0 5px #17181b, 0 0 0 6px rgba(255,255,255,.06) !important;
+  }
+  .studio-screen::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.07), transparent 38%); }
+  .screen-top, .screen-bottom, .now, #studio-status, #studio-patch, #studio-step {
+    color: var(--gbx-oled) !important; font-family: var(--mono) !important; text-shadow: 0 0 8px rgba(159,243,255,.45) !important; opacity: .85;
+  }
+  .sequence-bars i { background: rgba(159,243,255,.28) !important; }
+  .sequence-bars i.is-current { background: var(--gbx-oled) !important; box-shadow: 0 0 8px rgba(159,243,255,.6) !important; }
+  .is-running #studio-status::before { background: var(--gbx-led-green) !important; }
+
+  /* layer chips: rubber key, LED shows whether the layer plays in this section */
+  .chip { --c: var(--gbx-amber); position: relative; border-radius: 11px !important; }
+  .chip-name { background: transparent !important; box-shadow: none !important; color: #9b9ea6 !important; font-size: 11px; letter-spacing: .1em; }
+  .chip.is-sel { box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), var(--shadow) !important; }
+  .chip.is-sel .chip-name { color: #fff !important; }
+  .chip-power {
+    background: transparent !important; box-shadow: none !important; border: 0 !important;
+    color: transparent !important; font-size: 0 !important; position: relative;
+  }
+  .chip-power::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: #1a1b1d; box-shadow: inset 0 1px 1px rgba(0,0,0,.8);
+  }
+  .chip-power[aria-pressed="true"]::after { background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 12px color-mix(in srgb, var(--c) 50%, transparent); }
+
+  /* step grid: rubber keys with an LED strip, lit in the layer's colour */
+  .grid { background: transparent !important; box-shadow: none !important; padding: 4px 0 0 !important; }
+  .cell, .cell.is-beat {
+    position: relative; border: 0 !important; border-radius: 9px !important;
+    background: linear-gradient(180deg, #393b41, #2a2b2f) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 2px 0 #0b0c0d, 0 3px 6px rgba(0,0,0,.45) !important;
+  }
+  .cell::before {
+    content: ''; position: absolute; left: 22%; right: 22%; top: 7px; height: 4px; border-radius: 2px;
+    background: #1c1a1a; box-shadow: inset 0 1px 1px rgba(0,0,0,.8);
+  }
+  .cell::after { display: none !important; }
+  .cell.is-beat { background: linear-gradient(180deg, #3d3f45, #2d2e33) !important; }
+  .cell[aria-pressed="true"]::before { background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); }
+  .cell { background-color: #2f3035 !important; }
+  .cell[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 14%, #393b41), #2a2b2f) !important; background-color: color-mix(in srgb, var(--c) 12%, #2f3035) !important; }
+  .cell:active { transform: translateY(2px); }
+  .step-dot, .step-dot.is-beat { background: #2a2b2f !important; }
+  .step-dot.is-beat { background: #5c5f66 !important; }
+  .grid-label { color: #7d8088 !important; font-size: 10px; }
+
+  /* faders (tempo, swing): thin track with an amber fill and a metal cap */
+  .meter:not(.rotary) {
+    position: relative; height: 40px !important; border: 0 !important; padding: 0 !important; cursor: ew-resize;
+    background: linear-gradient(90deg, var(--gbx-amber) 0 var(--position), #0c0d0e var(--position)) center / 100% 6px no-repeat !important;
+    box-shadow: none !important;
+  }
+  .meter:not(.rotary) .seg { display: none !important; }
+  .meter:not(.rotary)::after {
+    top: 3px !important; width: 24px !important; height: 34px !important; border-radius: 6px !important; border: 0 !important;
+    left: clamp(0px, calc(var(--position) - 12px), calc(100% - 24px)) !important;
+    background: linear-gradient(90deg, transparent 46%, #2b2c2f 46% 54%, transparent 54%), linear-gradient(180deg, #e4e6ea, #a8abb1 45%, #8b8e94 55%, #c4c7cc) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 3px 6px rgba(0,0,0,.6), 0 1px 0 #111 !important;
+  }
+
+  /* knobs: amber arc ring + machined cap */
+  .rotary.meter {
+    border: 0 !important;
+    background: conic-gradient(from 225deg, var(--gbx-amber) 0deg calc(var(--turn) + 135deg), #1b1c1f calc(var(--turn) + 135deg) 270deg, transparent 270deg) !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.8) !important;
+  }
+  .dial-face {
+    border: 0 !important; inset: 6px !important;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 58%, rgba(0,0,0,.25) 59% 61%, transparent 62%),
+      conic-gradient(from 20deg, #8d9096, #d9dce0, #7c7f85, #c7cacf, #8d9096, #e0e2e6, #7f8288, #cfd2d6, #8d9096) !important;
+    box-shadow: 0 0 0 2px #121315, 0 4px 8px rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.6) !important;
+  }
+  .dial-face::after { background: #1b1c1f !important; }
+
+  /* small displays: OLED style */
+  .scale-name, .length-val, .bpm-big {
+    color: var(--gbx-oled) !important; text-shadow: 0 0 8px rgba(159,243,255,.45) !important;
+  }
+  .scale-name, .length { background: #060708 !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.06) !important; border: 0 !important; border-radius: 9px !important; }
+  .timeline { border: 0 !important; background: transparent !important; gap: 4px; }
+
+  /* voice slots, code, dialogs */
+  .voice-slot { border-radius: 11px !important; }
+  .code, .input { background: #060708 !important; box-shadow: inset 0 2px 6px rgba(0,0,0,.9) !important; border: 0 !important; }
+  dialog, .tour-card, .toast {
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px), linear-gradient(180deg, #34363c, #222327) !important;
+    border: 0 !important; border-radius: 22px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.75) !important;
+  }
+  dialog::backdrop { background: rgba(4,4,6,.62) !important; }
+  .hero { background: transparent !important; }
+  .dock { background: #1d1e21 !important; }
+}
+/* layer colours (match the chip LEDs and the lit step LEDs) */
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="drums"]) .grid { --c: #ffa94d; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="bass"]) .grid { --c: #b79ced; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="lead"]) .grid { --c: #72efdd; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="chords"]) .grid { --c: #7fb8ff; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="vox"]) .grid { --c: #f2c94c; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="arp"]) .grid { --c: #ff8a3d; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="fx"]) .grid { --c: #ff6b9a; }
+html[data-theme="studio"] .app:has(.chip.is-sel [data-arg="voice"]) .grid { --c: #62c7ff; }
+
+/* ══ Laptop layout: everything on one screen ════════════════════
+ * Built for a 13" MacBook (about 1440 × 800 inside Chrome or Safari) and anything bigger.
+ * The page only scrolls for the Strudel code panel and the footer. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  html[data-theme="studio"] {
+    --top: 76px;   /* header height */
+    --extra: 0px;  /* grows when the MIDI or Dream strip is open */
+
+    .app {
+      display: flex !important; flex-direction: column; gap: var(--gbx-gap) !important;
+      width: 100% !important; max-width: none !important; margin: 0 !important; align-items: stretch !important;
+      padding: 0 var(--gbx-gap) var(--gbx-gap) !important;
+    }
+    .app > *, .deck .panel, .recording-bar { order: 0 !important; }
+    /* --extra is set by a small script in index.html from the open MIDI / Dream strips */
+
+    /* header: one row, brand | buttons | monitor */
+    .hero {
+      height: var(--top); margin: 0 calc(var(--gbx-gap) * -1);
+      padding: 8px 16px !important; grid-template-columns: minmax(0, 1fr) 300px !important;
+      background: linear-gradient(180deg, #34363c, #2a2b30) !important;
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.35) !important;
+    }
+    .hero-row { flex-wrap: nowrap !important; align-items: center; }
+    .hero-actions { flex-wrap: nowrap !important; gap: 8px !important; }
+    .hero-actions :is(.btn, .mode, .play) { height: 46px !important; min-height: 46px !important; }
+    .hero-actions .btn-icon { width: 46px !important; }
+    .studio-screen { padding: 7px 12px !important; }
+    .sequence-bars { height: 18px !important; margin: 4px 0 !important; }
+
+    .midi-panel .body { padding: 8px 12px !important; }
+    .midi-panel .bar, .dream-panel .bar { display: none; }
+    .dream-panel .dream-body { padding: 8px 14px !important; }
+    .dream-panel .rotary.meter { width: 52px !important; height: 52px !important; }
+    .dream-panel .dial-face::after { transform-origin: 2px 14px !important; height: 9px !important; top: 4px !important; }
+    .dream-panel .slider { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 10px; }
+    .dream-panel .slider-head { display: flex; flex-direction: column; gap: 3px; }
+    .dream-panel .tool, .dream-panel .btn { min-height: 40px !important; height: 40px; }
+
+    /* two columns that fill the rest of the screen */
+    .deck {
+      display: grid; grid-template-columns: minmax(0, 1fr) var(--gbx-side); gap: var(--gbx-gap);
+      height: max(460px, calc(100dvh - var(--top) - var(--extra) - var(--gbx-gap) * 2));
+    }
+    .deck-main, .deck-side { display: flex; flex-direction: column; gap: var(--gbx-gap); min-height: 0; }
+    /* left column: grid on top, knobs, then voice slots and the mix recorder side by side */
+    .deck-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto auto; }
+    .sequencer-panel, .knobs-panel { grid-column: 1 / -1; }
+    .voice-panel { grid-column: 1; }
+    .deck-main .recording-bar { grid-column: 2; align-self: stretch; }
+    .deck .panel { border-radius: 16px !important; flex: none; }
+    .deck .bar { min-height: 0; padding: 9px 14px 0 !important; }
+    .deck .body { padding: 8px 14px 12px !important; }
+    .deck .hint { display: none; }
+
+    /* left: sequencer grows, cells share the height */
+    .sequencer-panel { flex: 1 1 auto !important; display: flex; flex-direction: column; min-height: 0; }
+    .sequencer-panel > .body { flex: 1; display: flex !important; flex-direction: column; min-height: 0; padding: 8px 14px 12px !important; gap: 10px !important; }
+    .chips { flex-wrap: nowrap !important; gap: 8px !important; }
+    .chip { flex: 1 1 0; min-width: 0 !important; height: 44px; padding: 0 4px !important; }
+    .chip-name, .chip-power { min-height: 40px !important; }
+    .chip-power { min-width: 26px !important; width: 26px; }
+    .chip-name { padding: 0 2px; font-size: 10px; letter-spacing: .06em !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* layer tools sit in the panel's title row to give the grid more height */
+    .sequencer-panel { position: relative; }
+    .tools { position: absolute; top: 5px; left: 140px; gap: 6px !important; }
+    .sequencer-panel .bar { min-height: 38px; }
+    .tools .tool, .pager .tool { min-height: 28px !important; height: 28px; padding: 0 10px; font-size: 9.5px; }
+    #grid-wrap { flex: 1; min-height: 0; display: flex; }
+    .grid { flex: 1; display: flex !important; flex-direction: column; gap: 7px !important; min-height: 0; }
+    .grid-row { flex: 1 1 0; min-height: 0; gap: 8px !important; }
+    .grid-row:first-child { flex: none; }
+    .grid-cells { gap: 7px !important; height: 100%; }
+    .cell { height: 100% !important; min-height: 22px; max-height: 70px; }
+    .grid-label { width: 40px !important; }
+
+    /* knobs: one row of four under the grid, no title (the selected layer chip says whose knobs they are) */
+    .knobs-panel .bar { display: none !important; }
+    .knobs-panel .body { padding: 10px 16px !important; }
+    .knobs-panel .sliders { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+    .knobs-panel .slider { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 12px; }
+    .knobs-panel .slider-head { display: flex; flex-direction: column; gap: 4px; }
+    .knobs-panel .rotary.meter { width: 60px !important; height: 60px !important; }
+    .knobs-panel .dial-face::after { top: 4px !important; height: 11px !important; transform-origin: 2px 18px !important; }
+
+    /* voice: four slim slots in a row, no title (the VOICE chip opens its grid) */
+    .voice-panel .bar { display: none !important; }
+    .voice-panel .body { padding: 10px !important; display: flex !important; align-items: center; justify-content: stretch !important; }
+    .voice-slots { flex: 1; width: 100%; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .voice-slot { justify-content: flex-start; }
+    .voice-slots { gap: 8px !important; }
+    .voice-slot { min-height: 36px; padding: 6px 12px !important; gap: 2px !important; flex-direction: row !important; align-items: center; }
+    .voice-slot > span:last-child { display: none; }
+    .voice-slot strong { font-size: 12px !important; }
+
+    /* right column */
+    .deck-side { overflow: hidden; }
+    .tempo-panel .body { gap: 8px !important; }
+    .bpm-row { align-items: center !important; }
+    .bpm-big { font-size: 40px !important; line-height: 1 !important; }
+    .bpm-btns .btn { height: 36px !important; }
+    .keys { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; gap: 4px !important; }
+    .key { min-height: 30px !important; height: 30px; padding: 0 !important; font-size: 9.5px; letter-spacing: 0; }
+    .scale .btn { height: 34px !important; width: 34px !important; }
+    .scale-name { height: 34px !important; font-size: 14px !important; }
+    /* label on the left, control on the right, to save height */
+    .tempo-panel .stack, .tempo-panel .slider { display: grid !important; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+    .tempo-panel .slider-head { display: contents; }
+    .tempo-panel .slider-head .readout { display: none; }
+    .tempo-panel .slider .label { grid-column: 1; }
+
+    .starters-panel { flex: 1 1 auto !important; min-height: 0; overflow: auto; }
+    .presets { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+    .presets .btn, .presets .btn:nth-child(2n) { height: 32px !important; font-size: 9.5px; padding: 0 4px; }
+    .nudges { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 6px !important; }
+    .nudges .btn { height: 30px !important; font-size: 8.5px !important; letter-spacing: .04em; padding: 0 2px; }
+    .starters-panel .rule { display: none; }
+    .starters-panel .body { gap: 8px !important; }
+    .voice-slot strong { font-weight: 600; letter-spacing: .04em; }
+
+    .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+    .tab { min-height: 34px !important; height: 34px; font-size: 10px; }
+    .timeline { height: 26px; }
+    .length { padding: 4px 6px 4px 12px !important; }
+    .length .btn { width: 34px !important; height: 34px !important; }
+    .length-val { font-size: 18px !important; }
+
+    .recording-bar {
+      flex: none; flex-direction: row; flex-wrap: nowrap !important; align-items: center; gap: 8px !important;
+      width: auto; padding: 10px !important; border-radius: 16px;
+      background: linear-gradient(180deg, #121315, #17181b) !important; box-shadow: var(--inset) !important;
+    }
+    .recording-bar .btn { flex: none; min-height: 36px !important; height: 36px; padding: 0 12px; font-size: 10px; }
+    #mix-status { flex: 1 !important; order: 0 !important; min-width: 0; text-align: center; font-size: 10px !important; line-height: 1.3; color: var(--muted) !important; }
+
+    /* the recorder's status line only shows while recording or once there's a take to export */
+    .recording-bar:has(#mix-export:disabled):not(:has(#mix-record[aria-pressed="true"])) #mix-status { display: none; }
+
+    .code-panel, .foot { border-radius: 16px !important; }
+    .foot { background: transparent !important; }
+    .dock { display: none !important; }
+  }
+}
+/* shorter laptop windows: tighten a little more */
+@media (min-width: 1100px) and (min-height: 600px) and (max-height: 760px) {
+  html[data-theme="studio"] {
+    --top: 68px;
+    .hero-actions :is(.btn, .mode, .play) { height: 42px !important; min-height: 42px !important; }
+    .hero-actions .btn-icon { width: 42px !important; }
+    .knobs-panel .rotary.meter { width: 50px !important; height: 50px !important; }
+    .knobs-panel .dial-face::after { transform-origin: 2px 13px !important; height: 9px !important; }
+    .bpm-big { font-size: 32px !important; }
+    .starters-panel .rule, .starters-panel .label { display: none; }
+  }
+}

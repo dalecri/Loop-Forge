@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/studio.css?v=20261031-dream">
   <link rel="stylesheet" href="css/carbon.css?v=20261031-dream">
   <link rel="stylesheet" href="css/dream.css?v=20261031-dream">
+  <link rel="stylesheet" href="css/gbx.css?v=20261031-dream">
   <style>
     /* ── MIDI panel ── */
     .midi-panel[hidden], .midi-cursor[hidden] { display: none !important; }
@@ -106,12 +107,6 @@
       </div>
     </section>
 
-    <div class="recording-bar full" role="group" aria-label="Record your music">
-      <button class="btn" id="mix-record" data-act="record-mix" aria-pressed="false">● RECORD</button>
-      <span id="mix-status" role="status" aria-live="polite">Record your mix · up to 10 minutes</span>
-      <button class="btn" id="mix-export" data-act="export-mp3" disabled>↓ EXPORT MP3</button>
-    </div>
-
     <section class="panel full dream-panel" id="dream" aria-label="Dream" hidden>
       <div class="body dream-body">
         <div class="dream-picks" id="dream-picks" role="group" aria-label="Progression"></div>
@@ -119,47 +114,60 @@
       </div>
     </section>
 
-    <!-- Step grid -->
-    <section class="panel full sequencer-panel" aria-labelledby="grid-title">
-      <div class="bar bar-grid">
-        <span id="grid-title">01 / SEQUENCER</span>
-        <span class="bar-r"><small id="sel-hint"></small><button class="help-btn" data-act="guide" data-arg="grid" aria-label="Help: step grid" title="What is this?">?</button></span>
+    <!-- Instrument: two columns on wide screens; on narrow screens and other themes the
+         wrappers disappear (display: contents) and the panels flow like before. -->
+    <div class="deck">
+      <div class="deck-main">
+      <!-- Step grid -->
+      <section class="panel full sequencer-panel" aria-labelledby="grid-title">
+        <div class="bar bar-grid">
+          <span id="grid-title">01 / SEQUENCER</span>
+          <span class="bar-r"><small id="sel-hint"></small><button class="help-btn" data-act="guide" data-arg="grid" aria-label="Help: step grid" title="What is this?">?</button></span>
+        </div>
+        <div class="body" style="padding:10px;gap:10px">
+          <div class="chips" id="chips" role="toolbar" aria-label="Layers"></div>
+          <div class="tools" id="tools"></div>
+          <div id="grid-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Knobs -->
+      <section class="panel knobs-panel" aria-labelledby="knobs-title">
+        <div class="bar bar-knobs"><span id="knobs-title">◎ KNOBS</span><button class="help-btn" data-act="guide" data-arg="knobs" aria-label="Help: knobs" title="What is this?">?</button></div>
+        <div class="body"><div class="sliders" id="knobs"></div></div>
+      </section>
+
+      <section class="panel full voice-panel" aria-labelledby="voice-title">
+        <div class="bar bar-knobs"><span id="voice-title">VOICE / AUDIO SAMPLER</span><button class="tool" data-act="sel" data-arg="voice">OPEN VOICE GRID</button></div>
+        <div class="body"><div class="voice-slots" id="voice-slots"></div><p class="hint">Record your voice or upload audio. Add steps on the Voice layer to trigger each clip. Loop exports include your audio; share links and Strudel code do not.</p></div>
+      </section>
+      <div class="recording-bar full" role="group" aria-label="Record your music">
+        <button class="btn" id="mix-record" data-act="record-mix" aria-pressed="false">● RECORD</button>
+        <span id="mix-status" role="status" aria-live="polite">Record your mix · up to 10 minutes</span>
+        <button class="btn" id="mix-export" data-act="export-mp3" disabled>↓ EXPORT MP3</button>
       </div>
-      <div class="body" style="padding:10px;gap:10px">
-        <div class="chips" id="chips" role="toolbar" aria-label="Layers"></div>
-        <div class="tools" id="tools"></div>
-        <div id="grid-wrap"></div>
       </div>
-    </section>
+      <div class="deck-side">
+      <!-- Tempo & key -->
+      <section class="panel tempo-panel" aria-labelledby="tempo-title">
+        <div class="bar bar-tempo"><span id="tempo-title">02 / TEMPO &amp; KEY</span><button class="help-btn" data-act="guide" data-arg="tempo" aria-label="Help: tempo and key" title="What is this?">?</button></div>
+        <div class="body" id="tempo"></div>
+      </section>
 
-    <section class="panel full voice-panel" aria-labelledby="voice-title">
-      <div class="bar bar-knobs"><span id="voice-title">VOICE / AUDIO SAMPLER</span><button class="tool" data-act="sel" data-arg="voice">OPEN VOICE GRID</button></div>
-      <div class="body"><div class="voice-slots" id="voice-slots"></div><p class="hint">Record your voice or upload audio. Add steps on the Voice layer to trigger each clip. Loop exports include your audio; share links and Strudel code do not.</p></div>
-    </section>
+      <!-- Starters -->
+      <section class="panel starters-panel" aria-labelledby="start-title">
+        <div class="bar bar-start"><span id="start-title">03 / SOUND RECIPES</span><button class="help-btn" data-act="guide" data-arg="starters" aria-label="Help: starters" title="What is this?">?</button></div>
+        <div class="body" id="starters"></div>
+      </section>
 
-    <!-- Tempo & key -->
-    <section class="panel" aria-labelledby="tempo-title">
-      <div class="bar bar-tempo"><span id="tempo-title">02 / TEMPO &amp; KEY</span><button class="help-btn" data-act="guide" data-arg="tempo" aria-label="Help: tempo and key" title="What is this?">?</button></div>
-      <div class="body" id="tempo"></div>
-    </section>
+      <!-- Arrangement -->
+      <section class="panel arrange-panel" aria-labelledby="arr-title">
+        <div class="bar bar-arr"><span id="arr-title">05 / ARRANGEMENT</span><button class="help-btn" data-act="guide" data-arg="arrange" aria-label="Help: song parts" title="What is this?">?</button></div>
+        <div class="body" id="arrange"></div>
+      </section>
 
-    <!-- Starters -->
-    <section class="panel" aria-labelledby="start-title">
-      <div class="bar bar-start"><span id="start-title">03 / SOUND RECIPES</span><button class="help-btn" data-act="guide" data-arg="starters" aria-label="Help: starters" title="What is this?">?</button></div>
-      <div class="body" id="starters"></div>
-    </section>
-
-    <!-- Knobs -->
-    <section class="panel" aria-labelledby="knobs-title">
-      <div class="bar bar-knobs"><span id="knobs-title">◎ KNOBS</span><button class="help-btn" data-act="guide" data-arg="knobs" aria-label="Help: knobs" title="What is this?">?</button></div>
-      <div class="body"><div class="sliders" id="knobs"></div></div>
-    </section>
-
-    <!-- Arrangement -->
-    <section class="panel" aria-labelledby="arr-title">
-      <div class="bar bar-arr"><span id="arr-title">05 / ARRANGEMENT</span><button class="help-btn" data-act="guide" data-arg="arrange" aria-label="Help: song parts" title="What is this?">?</button></div>
-      <div class="body" id="arrange"></div>
-    </section>
+      </div>
+    </div>
 
     <!-- Code -->
     <section class="panel code-panel full">
@@ -243,6 +251,21 @@
   <script src="js/voice.js?v=20261031-dream" defer></script>
   <script src="js/recorder.js?v=20261031-dream" defer></script>
   <script src="js/app.js?v=20261031-dream" defer></script>
+
+  <!-- Laptop layout helper: tells the CSS how tall the open MIDI / Dream strips are,
+       so the instrument below them still fits the screen (see css/gbx.css). -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const app = document.querySelector('.app'), strips = ['midi-panel', 'dream'].map(id => document.getElementById(id));
+    const update = () => {
+      const h = strips.reduce((sum, el) => sum + (el && !el.hidden ? el.offsetHeight + 12 : 0), 0);
+      app.style.setProperty('--extra', h + 'px');
+    };
+    const ro = new ResizeObserver(update), mo = new MutationObserver(update);
+    strips.forEach(el => { if (el) { ro.observe(el); mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); } });
+    update();
+  });
+  </script>
 
   <!-- ══ MIDI keyboard add-on ══════════════════════════════════════
        LIVE: plays what you press through the selected layer's sound. Grid untouched.

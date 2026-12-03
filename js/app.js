@@ -193,7 +193,7 @@
   });
 
   const THEMES = [
-    { id: 'studio', name: 'CARBON STUDIO', sw: ['#222527', '#ff903f', '#ff681e', '#a387f4', '#45c4d6'] },
+    { id: 'studio', name: 'GBX HARDWARE', sw: ['#26272b', '#ffa94d', '#9ff3ff', '#62ff95', '#d6d8dd'] },
     { id: 'neon', name: 'NEON NIGHT', sw: ['#1B0F42', '#FF6EC7', '#A16BFF', '#5CE1E6', '#FFE066'] },
     { id: 'gameboy', name: 'POCKET DMG', sw: ['#0F380F', '#306230', '#8BAC0F', '#9BBC0F', '#E0F8D0'] },
     { id: 'paper', name: 'RISO PAPER', sw: ['#F7F0E4', '#2B2118', '#F2668B', '#3CBCC8', '#F5C243'] },

@@ -5,7 +5,7 @@ const CACHE = 'loopforge-' + VERSION;
 const SAMPLES = 'loopforge-samples-v1';
 const SHELL = [
   './', 'index.html', 'icon.svg', 'manifest.webmanifest',
-  ...['css/style.css', 'css/studio.css', 'css/carbon.css', 'css/dream.css', 'js/guide.js', 'js/app.js', 'js/recorder.js', 'js/record-worklet.js', 'js/mp3-worker.js', 'vendor/lame.min.js', 'js/voice.js', 'vendor/strudel-web.js'].map(path => path + '?v=' + VERSION),
+  ...['css/style.css', 'css/studio.css', 'css/carbon.css', 'css/dream.css', 'css/gbx.css', 'js/guide.js', 'js/app.js', 'js/recorder.js', 'js/record-worklet.js', 'js/mp3-worker.js', 'vendor/lame.min.js', 'js/voice.js', 'vendor/strudel-web.js'].map(path => path + '?v=' + VERSION),
   'fonts/AlphaLyrae-Medium.woff2', 'fonts/space-mono-400-latin.woff2', 'fonts/space-mono-700-latin.woff2',
   'fonts/pixelify-sans-latin.woff2', 'fonts/silkscreen-400-latin.woff2', 'fonts/vt323-latin.woff2'
 ];
